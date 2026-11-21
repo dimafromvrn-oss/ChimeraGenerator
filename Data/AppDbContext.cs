@@ -54,30 +54,94 @@ public class AppDbContext : DbContext
             entity.Property(e => e.Intelligence).HasColumnName("Intelligence").HasColumnType("SMALLINT");
             entity.Property(e => e.Wisdom).HasColumnName("Wisdom").HasColumnType("SMALLINT");
             entity.Property(e => e.Charisma).HasColumnName("Charisma").HasColumnType("SMALLINT");
-            entity.Property(e => e.ProficiencyBonus).HasColumnName("ProficiencyBonus").HasColumnType("SMALLINT"); // Исправлено!
+            entity.Property(e => e.ProficiencyBonus).HasColumnName("ProficiencyBonus").HasColumnType("SMALLINT");
             entity.Property(e => e.IdType).HasColumnName("id_type");
         });
-
-        modelBuilder.Entity<CreatureType>(entity => { entity.ToTable("Creature_types"); entity.Property(e => e.Id).HasColumnName("id_type"); entity.Property(e => e.Name).HasColumnName("Name").HasColumnType("VARCHAR(20)"); });
-        modelBuilder.Entity<Language>(entity => { entity.ToTable("Languages"); entity.Property(e => e.Id).HasColumnName("id_language"); entity.Property(e => e.Name).HasColumnName("Name").HasColumnType("VARCHAR(40)"); });
-        modelBuilder.Entity<LanguageCreature>(entity => { entity.ToTable("Languages_Creatures"); entity.Property(e => e.Id).HasColumnName("id"); entity.Property(e => e.IdLanguage).HasColumnName("id_language"); entity.Property(e => e.IdCreature).HasColumnName("id_creature"); entity.Property(e => e.CanSpeak).HasColumnName("Can_speak"); });
-        modelBuilder.Entity<Attack>(entity => { entity.ToTable("Attacks"); entity.Property(e => e.Id).HasColumnName("id_attack"); entity.Property(e => e.AttackBonus).HasColumnName("Attack_bonus"); entity.Property(e => e.Damage).HasColumnName("Damage").HasColumnType("VARCHAR(20)"); entity.Property(e => e.Description).HasColumnName("Description").HasColumnType("VARCHAR(255)"); entity.Property(e => e.Characteristic).HasColumnName("Characteristic").HasColumnType("VARCHAR(20)"); entity.Property(e => e.IdCreature).HasColumnName("id_creature"); entity.Property(e => e.Name).HasColumnName("Name").HasColumnType("VARCHAR(40)"); entity.Property(e => e.IdDamage).HasColumnName("id_damage"); });
-        modelBuilder.Entity<User>(entity => { entity.ToTable("Users"); entity.Property(e => e.Id).HasColumnName("id_user"); entity.Property(e => e.Login).HasColumnName("Login").HasColumnType("VARCHAR(100)"); entity.Property(e => e.PasswordHash).HasColumnName("Password_hash").HasColumnType("VARCHAR(255)"); entity.Property(e => e.IdRole).HasColumnName("id_role"); });
-        modelBuilder.Entity<Role>(entity => { entity.ToTable("Roles"); entity.Property(e => e.Id).HasColumnName("id_role"); entity.Property(e => e.Name).HasColumnName("Name").HasColumnType("VARCHAR(20)"); });
-        modelBuilder.Entity<Saved>(entity => { entity.ToTable("Saved"); entity.Property(e => e.Id).HasColumnName("id_saved"); entity.Property(e => e.IdHybrid).HasColumnName("id_hybrid"); entity.Property(e => e.IdBase).HasColumnName("id_base"); entity.Property(e => e.IdDonor).HasColumnName("id_donor"); entity.Property(e => e.IdUser).HasColumnName("id_user"); });
-        modelBuilder.Entity<GameAction>(entity => { entity.ToTable("Actions"); entity.Property(e => e.Id).HasColumnName("id_action"); entity.Property(e => e.Name).HasColumnName("Name").HasColumnType("VARCHAR(40)"); entity.Property(e => e.Description).HasColumnName("Description").HasColumnType("VARCHAR(255)"); });
-        modelBuilder.Entity<ActionCreature>(entity => { entity.ToTable("Actions_Creatures"); entity.Property(e => e.Id).HasColumnName("id"); entity.Property(e => e.IdAction).HasColumnName("id_action"); entity.Property(e => e.IdCreature).HasColumnName("id_creature"); });
-        modelBuilder.Entity<Skill>(entity => { entity.ToTable("Skills"); entity.Property(e => e.Id).HasColumnName("id_skill"); entity.Property(e => e.Name).HasColumnName("Name").HasColumnType("VARCHAR(30)"); entity.Property(e => e.RelatedCharacteristic).HasColumnName("Related_characteristic").HasColumnType("VARCHAR(20)"); });
-        modelBuilder.Entity<SkillCreature>(entity => { entity.ToTable("Skills_Creatures"); entity.Property(e => e.Id).HasColumnName("id"); entity.Property(e => e.IdSkill).HasColumnName("id_skill"); entity.Property(e => e.IdCreature).HasColumnName("id_creature"); entity.Property(e => e.DoubleProficiency).HasColumnName("Double_proficiency"); });
-        modelBuilder.Entity<SavingThrow>(entity => { entity.ToTable("Saving_throws"); entity.Property(e => e.Id).HasColumnName("id_save"); entity.Property(e => e.Name).HasColumnName("Name").HasColumnType("VARCHAR(20)"); });
-        modelBuilder.Entity<SavingThrowCreature>(entity => { entity.ToTable("Saving_throws_creatures"); entity.Property(e => e.Id).HasColumnName("id"); entity.Property(e => e.IdSave).HasColumnName("id_save"); entity.Property(e => e.IdCreature).HasColumnName("id_creature"); });
-        modelBuilder.Entity<SpeedType>(entity => { entity.ToTable("Speed"); entity.Property(e => e.Id).HasColumnName("id_speed"); entity.Property(e => e.TypeSpeed).HasColumnName("Type_speed").HasColumnType("VARCHAR(20)"); });
-        modelBuilder.Entity<SpeedCreature>(entity => { entity.ToTable("Speed_Creatures"); entity.Property(e => e.Id).HasColumnName("id"); entity.Property(e => e.IdSpeed).HasColumnName("id_speed"); entity.Property(e => e.IdCreature).HasColumnName("id_creature"); entity.Property(e => e.Value).HasColumnName("Value"); });
-        modelBuilder.Entity<Feat>(entity => { entity.ToTable("Feats"); entity.Property(e => e.Id).HasColumnName("id_feat"); entity.Property(e => e.Name).HasColumnName("Name").HasColumnType("VARCHAR(50)"); entity.Property(e => e.Description).HasColumnName("Description").HasColumnType("VARCHAR(255)"); });
-        modelBuilder.Entity<CreatureFeat>(entity => { entity.ToTable("Creatures_Feats"); entity.Property(e => e.Id).HasColumnName("id"); entity.Property(e => e.IdCreature).HasColumnName("id_creature"); entity.Property(e => e.IdFeat).HasColumnName("id_feat"); entity.Property(e => e.FeatType).HasColumnName("Feat_type").HasColumnType("VARCHAR(30)"); });
-        modelBuilder.Entity<DamageType>(entity => { entity.ToTable("Damage_types"); entity.Property(e => e.Id).HasColumnName("id_damage"); entity.Property(e => e.Name).HasColumnName("Name").HasColumnType("VARCHAR(30)"); });
-        modelBuilder.Entity<GenerationTable>(entity => { entity.ToTable("Generation_tables"); entity.Property(e => e.Id).HasColumnName("id_table"); entity.Property(e => e.Name).HasColumnName("Name").HasColumnType("VARCHAR(50)"); });
-        modelBuilder.Entity<GenerationTableCreature>(entity => { entity.ToTable("Generation_tables_Creatures"); entity.Property(e => e.Id).HasColumnName("id"); entity.Property(e => e.IdTable).HasColumnName("id_table"); entity.Property(e => e.IdCreature).HasColumnName("id_creature"); entity.Property(e => e.RangeMin).HasColumnName("Range_min"); entity.Property(e => e.RangeMax).HasColumnName("Range_max"); });
+        modelBuilder.Entity<CreatureType>(entity => { entity.ToTable("Creature_types"); entity.Property(e => e.Id).HasColumnName("id_type"); 
+            entity.Property(e => e.Name).HasColumnName("Name").HasColumnType("VARCHAR(20)"); });
+        modelBuilder.Entity<Language>(entity => { entity.ToTable("Languages"); entity.Property(e => e.Id).HasColumnName("id_language"); 
+            entity.Property(e => e.Name).HasColumnName("Name").HasColumnType("VARCHAR(40)"); });
+        modelBuilder.Entity<LanguageCreature>(entity => { entity.ToTable("Languages_Creatures"); 
+            entity.Property(e => e.Id).HasColumnName("id"); 
+            entity.Property(e => e.IdLanguage).HasColumnName("id_language"); 
+            entity.Property(e => e.IdCreature).HasColumnName("id_creature"); 
+            entity.Property(e => e.CanSpeak).HasColumnName("Can_speak"); });
+        modelBuilder.Entity<Attack>(entity => { entity.ToTable("Attacks"); 
+            entity.Property(e => e.Id).HasColumnName("id_attack"); 
+            entity.Property(e => e.AttackBonus).HasColumnName("Attack_bonus"); 
+            entity.Property(e => e.Damage).HasColumnName("Damage").HasColumnType("VARCHAR(20)"); 
+            entity.Property(e => e.Description).HasColumnName("Description").HasColumnType("VARCHAR(255)"); 
+            entity.Property(e => e.Characteristic).HasColumnName("Characteristic").HasColumnType("VARCHAR(20)"); 
+            entity.Property(e => e.IdCreature).HasColumnName("id_creature"); 
+            entity.Property(e => e.Name).HasColumnName("Name").HasColumnType("VARCHAR(40)"); 
+            entity.Property(e => e.IdDamage).HasColumnName("id_damage"); });
+        modelBuilder.Entity<User>(entity => { entity.ToTable("Users"); 
+            entity.Property(e => e.Id).HasColumnName("id_user"); 
+            entity.Property(e => e.Login).HasColumnName("Login").HasColumnType("VARCHAR(100)"); 
+            entity.Property(e => e.PasswordHash).HasColumnName("Password_hash").HasColumnType("VARCHAR(255)"); 
+            entity.Property(e => e.IdRole).HasColumnName("id_role"); });
+        modelBuilder.Entity<Role>(entity => { entity.ToTable("Roles"); 
+            entity.Property(e => e.Id).HasColumnName("id_role"); 
+            entity.Property(e => e.Name).HasColumnName("Name").HasColumnType("VARCHAR(20)"); });
+        modelBuilder.Entity<Saved>(entity => { entity.ToTable("Saved"); 
+            entity.Property(e => e.Id).HasColumnName("id_saved"); 
+            entity.Property(e => e.IdHybrid).HasColumnName("id_hybrid"); 
+            entity.Property(e => e.IdBase).HasColumnName("id_base"); 
+            entity.Property(e => e.IdDonor).HasColumnName("id_donor"); 
+            entity.Property(e => e.IdUser).HasColumnName("id_user"); });
+        modelBuilder.Entity<GameAction>(entity => { entity.ToTable("Actions"); 
+            entity.Property(e => e.Id).HasColumnName("id_action"); 
+            entity.Property(e => e.Name).HasColumnName("Name").HasColumnType("VARCHAR(40)"); 
+            entity.Property(e => e.Description).HasColumnName("Description").HasColumnType("VARCHAR(255)"); });
+        modelBuilder.Entity<ActionCreature>(entity => { entity.ToTable("Actions_Creatures"); 
+            entity.Property(e => e.Id).HasColumnName("id"); 
+            entity.Property(e => e.IdAction).HasColumnName("id_action"); 
+            entity.Property(e => e.IdCreature).HasColumnName("id_creature"); });
+        modelBuilder.Entity<Skill>(entity => { entity.ToTable("Skills"); 
+            entity.Property(e => e.Id).HasColumnName("id_skill"); 
+            entity.Property(e => e.Name).HasColumnName("Name").HasColumnType("VARCHAR(30)"); 
+            entity.Property(e => e.RelatedCharacteristic).HasColumnName("Related_characteristic").HasColumnType("VARCHAR(20)"); });
+        modelBuilder.Entity<SkillCreature>(entity => { entity.ToTable("Skills_Creatures"); 
+            entity.Property(e => e.Id).HasColumnName("id"); 
+            entity.Property(e => e.IdSkill).HasColumnName("id_skill"); 
+            entity.Property(e => e.IdCreature).HasColumnName("id_creature"); 
+            entity.Property(e => e.DoubleProficiency).HasColumnName("Double_proficiency"); });
+        modelBuilder.Entity<SavingThrow>(entity => { entity.ToTable("Saving_throws"); 
+            entity.Property(e => e.Id).HasColumnName("id_save"); 
+            entity.Property(e => e.Name).HasColumnName("Name").HasColumnType("VARCHAR(20)"); });
+        modelBuilder.Entity<SavingThrowCreature>(entity => { entity.ToTable("Saving_throws_creatures"); 
+            entity.Property(e => e.Id).HasColumnName("id"); 
+            entity.Property(e => e.IdSave).HasColumnName("id_save"); 
+            entity.Property(e => e.IdCreature).HasColumnName("id_creature"); });
+        modelBuilder.Entity<SpeedType>(entity => { entity.ToTable("Speed"); 
+            entity.Property(e => e.Id).HasColumnName("id_speed"); 
+            entity.Property(e => e.TypeSpeed).HasColumnName("Type_speed").HasColumnType("VARCHAR(20)"); });
+        modelBuilder.Entity<SpeedCreature>(entity => { entity.ToTable("Speed_Creatures"); 
+            entity.Property(e => e.Id).HasColumnName("id"); 
+            entity.Property(e => e.IdSpeed).HasColumnName("id_speed"); 
+            entity.Property(e => e.IdCreature).HasColumnName("id_creature"); 
+            entity.Property(e => e.Value).HasColumnName("Value"); });
+        modelBuilder.Entity<Feat>(entity => { entity.ToTable("Feats"); 
+            entity.Property(e => e.Id).HasColumnName("id_feat"); 
+            entity.Property(e => e.Name).HasColumnName("Name").HasColumnType("VARCHAR(50)"); 
+            entity.Property(e => e.Description).HasColumnName("Description").HasColumnType("VARCHAR(255)"); });
+        modelBuilder.Entity<CreatureFeat>(entity => { entity.ToTable("Creatures_Feats"); 
+            entity.Property(e => e.Id).HasColumnName("id"); 
+            entity.Property(e => e.IdCreature).HasColumnName("id_creature"); 
+            entity.Property(e => e.IdFeat).HasColumnName("id_feat"); 
+            entity.Property(e => e.FeatType).HasColumnName("Feat_type").HasColumnType("VARCHAR(30)"); });
+        modelBuilder.Entity<DamageType>(entity => { entity.ToTable("Damage_types"); 
+            entity.Property(e => e.Id).HasColumnName("id_damage"); 
+            entity.Property(e => e.Name).HasColumnName("Name").HasColumnType("VARCHAR(30)"); });
+        modelBuilder.Entity<GenerationTable>(entity => { entity.ToTable("Generation_tables"); 
+            entity.Property(e => e.Id).HasColumnName("id_table"); 
+            entity.Property(e => e.Name).HasColumnName("Name").HasColumnType("VARCHAR(50)"); });
+        modelBuilder.Entity<GenerationTableCreature>(entity => { entity.ToTable("Generation_tables_Creatures"); 
+            entity.Property(e => e.Id).HasColumnName("id"); 
+            entity.Property(e => e.IdTable).HasColumnName("id_table"); 
+            entity.Property(e => e.IdCreature).HasColumnName("id_creature"); 
+            entity.Property(e => e.RangeMin).HasColumnName("Range_min"); 
+            entity.Property(e => e.RangeMax).HasColumnName("Range_max"); });
         
         
         
@@ -97,7 +161,7 @@ public class AppDbContext : DbContext
         
         modelBuilder.Entity<Saved>()
             .HasOne<User>()
-            .WithMany(u => u.SavedItems) // Явно указываем навигацию
+            .WithMany(u => u.SavedItems)
             .HasForeignKey(s => s.IdUser)
             .OnDelete(DeleteBehavior.Cascade);
         
