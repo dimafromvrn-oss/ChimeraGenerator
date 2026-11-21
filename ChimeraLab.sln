@@ -1,0 +1,22 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ChimeraLab", "ChimeraLab\ChimeraLab.csproj", "{3695023E-3463-433B-9D35-B371E9F75464}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ChimeraLab.Data", "ChimeraLab.Data\ChimeraLab.Data.csproj", "{248D1F8A-8738-46BA-8B7C-074A36B20731}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{3695023E-3463-433B-9D35-B371E9F75464}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{3695023E-3463-433B-9D35-B371E9F75464}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{3695023E-3463-433B-9D35-B371E9F75464}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{3695023E-3463-433B-9D35-B371E9F75464}.Release|Any CPU.Build.0 = Release|Any CPU
+		{248D1F8A-8738-46BA-8B7C-074A36B20731}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{248D1F8A-8738-46BA-8B7C-074A36B20731}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{248D1F8A-8738-46BA-8B7C-074A36B20731}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{248D1F8A-8738-46BA-8B7C-074A36B20731}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+EndGlobal
