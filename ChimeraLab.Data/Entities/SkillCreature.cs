@@ -2,7 +2,7 @@
 
 public class SkillCreature : BaseEntity
 {
-    public Guid IdSkill { get; set; }
-    public Guid IdCreature { get; set; }
+    public Skill Skill { get; set; }
+    public Creature Creature { get; set; }
     public bool DoubleProficiency { get; set; }
 }

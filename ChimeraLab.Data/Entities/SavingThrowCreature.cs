@@ -2,6 +2,6 @@
 
 public class SavingThrowCreature : BaseEntity
 {
-    public Guid IdSave { get; set; }
-    public Guid IdCreature { get; set; }
+    public SavingThrow Save { get; set; }
+    public Creature Creature { get; set; }
 }

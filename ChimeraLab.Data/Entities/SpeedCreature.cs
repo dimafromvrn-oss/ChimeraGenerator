@@ -2,7 +2,7 @@
 
 public class SpeedCreature : BaseEntity
 {
-    public Guid IdSpeed { get; set; }
-    public Guid IdCreature { get; set; }
+    public SpeedType Speed { get; set; }
+    public Creature Creature { get; set; }
     public int Value { get; set; }
 }

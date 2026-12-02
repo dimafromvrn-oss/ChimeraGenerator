@@ -5,6 +5,6 @@ namespace HimeraLab.Entities;
 
 public class ActionCreature : BaseEntity
 {
-    public Guid IdAction { get; set; }
-    public Guid IdCreature { get; set; }
+    public GameAction Action { get; set; }
+    public Creature Creature { get; set; }
 }

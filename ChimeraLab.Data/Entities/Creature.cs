@@ -17,7 +17,7 @@ public class Creature : BaseEntity
     public int Wisdom { get; set; }
     public int Charisma { get; set; }
     public int ProficiencyBonus { get; set; }
-    public Guid IdType { get; set; }
+    public CreatureType Type { get; set; }
     public ICollection<LanguageCreature> LanguageCreatures { get; set; } = new List<LanguageCreature>();
     public ICollection<SavingThrowCreature> SavingThrowCreatures { get; set; } = new List<SavingThrowCreature>();
     public ICollection<SkillCreature> SkillCreatures { get; set; } = new List<SkillCreature>();

@@ -2,7 +2,7 @@
 
 public class LanguageCreature : BaseEntity
 {
-    public Guid IdLanguage { get; set; }
-    public Guid IdCreature { get; set; }
+    public Language Language { get; set; }
+    public Creature Creature { get; set; }
     public bool CanSpeak { get; set; }
 }

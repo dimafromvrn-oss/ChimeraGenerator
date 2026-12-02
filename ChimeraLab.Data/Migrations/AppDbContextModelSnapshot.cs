@@ -26,44 +26,38 @@ namespace ChimeraLab.Data.Migrations
                 {
                     b.Property<Guid>("Id")
                         .ValueGeneratedOnAdd()
-                        .HasColumnType("uuid")
-                        .HasColumnName("id_attack");
+                        .HasColumnType("uuid");
 
                     b.Property<int>("AttackBonus")
-                        .HasColumnType("integer")
-                        .HasColumnName("Attack_bonus");
+                        .HasColumnType("integer");
 
                     b.Property<string>("Characteristic")
                         .IsRequired()
-                        .HasColumnType("VARCHAR(20)")
-                        .HasColumnName("Characteristic");
+                        .HasColumnType("text");
+
+                    b.Property<Guid>("CreatureId")
+                        .HasColumnType("uuid");
 
                     b.Property<string>("Damage")
                         .IsRequired()
-                        .HasColumnType("VARCHAR(20)")
-                        .HasColumnName("Damage");
+                        .HasColumnType("text");
+
+                    b.Property<Guid?>("DamageTypeId")
+                        .HasColumnType("uuid");
 
                     b.Property<string>("Description")
                         .IsRequired()
-                        .HasColumnType("VARCHAR(255)")
-                        .HasColumnName("Description");
-
-                    b.Property<Guid>("IdCreature")
-                        .HasColumnType("uuid")
-                        .HasColumnName("id_creature");
-
-                    b.Property<Guid?>("IdDamage")
-                        .HasColumnType("uuid")
-                        .HasColumnName("id_damage");
+                        .HasColumnType("text");
 
                     b.Property<string>("Name")
                         .IsRequired()
-                        .HasColumnType("VARCHAR(40)")
-                        .HasColumnName("Name");
+                        .HasColumnType("text");
 
                     b.HasKey("Id");
 
-                    b.HasIndex("IdCreature");
+                    b.HasIndex("CreatureId");
+
+                    b.HasIndex("DamageTypeId");
 
                     b.ToTable("Attacks", (string)null);
                 });
@@ -72,71 +66,56 @@ namespace ChimeraLab.Data.Migrations
                 {
                     b.Property<Guid>("Id")
                         .ValueGeneratedOnAdd()
-                        .HasColumnType("uuid")
-                        .HasColumnName("id_creature");
+                        .HasColumnType("uuid");
 
                     b.Property<int>("AC")
-                        .HasColumnType("integer")
-                        .HasColumnName("AC");
+                        .HasColumnType("integer");
 
                     b.Property<float>("CR")
-                        .HasColumnType("real")
-                        .HasColumnName("CR");
+                        .HasColumnType("real");
 
-                    b.Property<short>("Charisma")
-                        .HasColumnType("SMALLINT")
-                        .HasColumnName("Charisma");
+                    b.Property<int>("Charisma")
+                        .HasColumnType("integer");
 
-                    b.Property<short>("Constitution")
-                        .HasColumnType("SMALLINT")
-                        .HasColumnName("Constitution");
+                    b.Property<int>("Constitution")
+                        .HasColumnType("integer");
 
-                    b.Property<short>("Dexterity")
-                        .HasColumnType("SMALLINT")
-                        .HasColumnName("Dexterity");
+                    b.Property<int>("Dexterity")
+                        .HasColumnType("integer");
 
                     b.Property<int>("HP")
-                        .HasColumnType("integer")
-                        .HasColumnName("HP");
+                        .HasColumnType("integer");
 
                     b.Property<string>("HPFormula")
                         .IsRequired()
-                        .HasColumnType("VARCHAR(20)")
-                        .HasColumnName("HP_formula");
+                        .HasColumnType("text");
 
-                    b.Property<Guid>("IdType")
-                        .HasColumnType("uuid")
-                        .HasColumnName("id_type");
-
-                    b.Property<short>("Intelligence")
-                        .HasColumnType("SMALLINT")
-                        .HasColumnName("Intelligence");
+                    b.Property<int>("Intelligence")
+                        .HasColumnType("integer");
 
                     b.Property<string>("Name")
                         .IsRequired()
-                        .HasColumnType("VARCHAR(50)")
-                        .HasColumnName("Name");
+                        .HasColumnType("text");
 
-                    b.Property<short>("ProficiencyBonus")
-                        .HasColumnType("SMALLINT")
-                        .HasColumnName("ProficiencyBonus");
+                    b.Property<int>("ProficiencyBonus")
+                        .HasColumnType("integer");
 
                     b.Property<string>("Size")
                         .IsRequired()
-                        .HasColumnType("VARCHAR(20)")
-                        .HasColumnName("Size");
+                        .HasColumnType("text");
 
-                    b.Property<short>("Strength")
-                        .HasColumnType("SMALLINT")
-                        .HasColumnName("Strength");
+                    b.Property<int>("Strength")
+                        .HasColumnType("integer");
 
-                    b.Property<short>("Wisdom")
-                        .HasColumnType("SMALLINT")
-                        .HasColumnName("Wisdom");
+                    b.Property<Guid>("TypeId")
+                        .HasColumnType("uuid");
+
+                    b.Property<int>("Wisdom")
+                        .HasColumnType("integer");
 
                     b.HasKey("Id");
 
-                    b.HasIndex("IdType");
+                    b.HasIndex("TypeId");
 
                     b.ToTable("Creatures", (string)null);
                 });
@@ -145,26 +124,23 @@ namespace ChimeraLab.Data.Migrations
                 {
                     b.Property<Guid>("Id")
                         .ValueGeneratedOnAdd()
-                        .HasColumnType("uuid")
-                        .HasColumnName("id");
+                        .HasColumnType("uuid");
+
+                    b.Property<Guid>("CreatureId")
+                        .HasColumnType("uuid");
+
+                    b.Property<Guid>("FeatId")
+                        .HasColumnType("uuid");
 
                     b.Property<string>("FeatType")
                         .IsRequired()
-                        .HasColumnType("VARCHAR(30)")
-                        .HasColumnName("Feat_type");
-
-                    b.Property<Guid>("IdCreature")
-                        .HasColumnType("uuid")
-                        .HasColumnName("id_creature");
-
-                    b.Property<Guid>("IdFeat")
-                        .HasColumnType("uuid")
-                        .HasColumnName("id_feat");
+                        .HasColumnType("text");
 
                     b.HasKey("Id");
 
-                    b.HasIndex("IdCreature", "IdFeat")
-                        .IsUnique();
+                    b.HasIndex("CreatureId");
+
+                    b.HasIndex("FeatId");
 
                     b.ToTable("Creatures_Feats", (string)null);
                 });
@@ -173,13 +149,11 @@ namespace ChimeraLab.Data.Migrations
                 {
                     b.Property<Guid>("Id")
                         .ValueGeneratedOnAdd()
-                        .HasColumnType("uuid")
-                        .HasColumnName("id_type");
+                        .HasColumnType("uuid");
 
                     b.Property<string>("Name")
                         .IsRequired()
-                        .HasColumnType("VARCHAR(20)")
-                        .HasColumnName("Name");
+                        .HasColumnType("text");
 
                     b.HasKey("Id");
 
@@ -190,13 +164,11 @@ namespace ChimeraLab.Data.Migrations
                 {
                     b.Property<Guid>("Id")
                         .ValueGeneratedOnAdd()
-                        .HasColumnType("uuid")
-                        .HasColumnName("id_damage");
+                        .HasColumnType("uuid");
 
                     b.Property<string>("Name")
                         .IsRequired()
-                        .HasColumnType("VARCHAR(30)")
-                        .HasColumnName("Name");
+                        .HasColumnType("text");
 
                     b.HasKey("Id");
 
@@ -207,18 +179,15 @@ namespace ChimeraLab.Data.Migrations
                 {
                     b.Property<Guid>("Id")
                         .ValueGeneratedOnAdd()
-                        .HasColumnType("uuid")
-                        .HasColumnName("id_feat");
+                        .HasColumnType("uuid");
 
                     b.Property<string>("Description")
                         .IsRequired()
-                        .HasColumnType("VARCHAR(255)")
-                        .HasColumnName("Description");
+                        .HasColumnType("text");
 
                     b.Property<string>("Name")
                         .IsRequired()
-                        .HasColumnType("VARCHAR(50)")
-                        .HasColumnName("Name");
+                        .HasColumnType("text");
 
                     b.HasKey("Id");
 
@@ -229,13 +198,11 @@ namespace ChimeraLab.Data.Migrations
                 {
                     b.Property<Guid>("Id")
                         .ValueGeneratedOnAdd()
-                        .HasColumnType("uuid")
-                        .HasColumnName("id_table");
+                        .HasColumnType("uuid");
 
                     b.Property<string>("Name")
                         .IsRequired()
-                        .HasColumnType("VARCHAR(50)")
-                        .HasColumnName("Name");
+                        .HasColumnType("text");
 
                     b.HasKey("Id");
 
@@ -246,31 +213,25 @@ namespace ChimeraLab.Data.Migrations
                 {
                     b.Property<Guid>("Id")
                         .ValueGeneratedOnAdd()
-                        .HasColumnType("uuid")
-                        .HasColumnName("id");
+                        .HasColumnType("uuid");
 
-                    b.Property<Guid>("IdCreature")
-                        .HasColumnType("uuid")
-                        .HasColumnName("id_creature");
-
-                    b.Property<Guid>("IdTable")
-                        .HasColumnType("uuid")
-                        .HasColumnName("id_table");
+                    b.Property<Guid>("CreatureId")
+                        .HasColumnType("uuid");
 
                     b.Property<int>("RangeMax")
-                        .HasColumnType("integer")
-                        .HasColumnName("Range_max");
+                        .HasColumnType("integer");
 
                     b.Property<int>("RangeMin")
-                        .HasColumnType("integer")
-                        .HasColumnName("Range_min");
+                        .HasColumnType("integer");
+
+                    b.Property<Guid>("TableId")
+                        .HasColumnType("uuid");
 
                     b.HasKey("Id");
 
-                    b.HasIndex("IdCreature");
+                    b.HasIndex("CreatureId");
 
-                    b.HasIndex("IdTable", "IdCreature")
-                        .IsUnique();
+                    b.HasIndex("TableId");
 
                     b.ToTable("Generation_tables_Creatures", (string)null);
                 });
@@ -279,13 +240,11 @@ namespace ChimeraLab.Data.Migrations
                 {
                     b.Property<Guid>("Id")
                         .ValueGeneratedOnAdd()
-                        .HasColumnType("uuid")
-                        .HasColumnName("id_language");
+                        .HasColumnType("uuid");
 
                     b.Property<string>("Name")
                         .IsRequired()
-                        .HasColumnType("VARCHAR(40)")
-                        .HasColumnName("Name");
+                        .HasColumnType("text");
 
                     b.HasKey("Id");
 
@@ -296,25 +255,22 @@ namespace ChimeraLab.Data.Migrations
                 {
                     b.Property<Guid>("Id")
                         .ValueGeneratedOnAdd()
-                        .HasColumnType("uuid")
-                        .HasColumnName("id");
+                        .HasColumnType("uuid");
 
                     b.Property<bool>("CanSpeak")
-                        .HasColumnType("boolean")
-                        .HasColumnName("Can_speak");
+                        .HasColumnType("boolean");
 
-                    b.Property<Guid>("IdCreature")
-                        .HasColumnType("uuid")
-                        .HasColumnName("id_creature");
+                    b.Property<Guid>("CreatureId")
+                        .HasColumnType("uuid");
 
-                    b.Property<Guid>("IdLanguage")
-                        .HasColumnType("uuid")
-                        .HasColumnName("id_language");
+                    b.Property<Guid>("LanguageId")
+                        .HasColumnType("uuid");
 
                     b.HasKey("Id");
 
-                    b.HasIndex("IdCreature", "IdLanguage")
-                        .IsUnique();
+                    b.HasIndex("CreatureId");
+
+                    b.HasIndex("LanguageId");
 
                     b.ToTable("Languages_Creatures", (string)null);
                 });
@@ -323,13 +279,11 @@ namespace ChimeraLab.Data.Migrations
                 {
                     b.Property<Guid>("Id")
                         .ValueGeneratedOnAdd()
-                        .HasColumnType("uuid")
-                        .HasColumnName("id_role");
+                        .HasColumnType("uuid");
 
                     b.Property<string>("Name")
                         .IsRequired()
-                        .HasColumnType("VARCHAR(20)")
-                        .HasColumnName("Name");
+                        .HasColumnType("text");
 
                     b.HasKey("Id");
 
@@ -352,34 +306,29 @@ namespace ChimeraLab.Data.Migrations
                 {
                     b.Property<Guid>("Id")
                         .ValueGeneratedOnAdd()
-                        .HasColumnType("uuid")
-                        .HasColumnName("id_saved");
+                        .HasColumnType("uuid");
 
-                    b.Property<Guid?>("IdBase")
-                        .HasColumnType("uuid")
-                        .HasColumnName("id_base");
+                    b.Property<Guid?>("BaseId")
+                        .HasColumnType("uuid");
 
-                    b.Property<Guid?>("IdDonor")
-                        .HasColumnType("uuid")
-                        .HasColumnName("id_donor");
+                    b.Property<Guid?>("DonorId")
+                        .HasColumnType("uuid");
 
-                    b.Property<Guid?>("IdHybrid")
-                        .HasColumnType("uuid")
-                        .HasColumnName("id_hybrid");
+                    b.Property<Guid?>("HybridId")
+                        .HasColumnType("uuid");
 
-                    b.Property<Guid>("IdUser")
-                        .HasColumnType("uuid")
-                        .HasColumnName("id_user");
+                    b.Property<Guid>("UserId")
+                        .HasColumnType("uuid");
 
                     b.HasKey("Id");
 
-                    b.HasIndex("IdBase");
+                    b.HasIndex("BaseId");
 
-                    b.HasIndex("IdDonor");
+                    b.HasIndex("DonorId");
 
-                    b.HasIndex("IdHybrid");
+                    b.HasIndex("HybridId");
 
-                    b.HasIndex("IdUser");
+                    b.HasIndex("UserId");
 
                     b.ToTable("Saved", (string)null);
                 });
@@ -388,13 +337,11 @@ namespace ChimeraLab.Data.Migrations
                 {
                     b.Property<Guid>("Id")
                         .ValueGeneratedOnAdd()
-                        .HasColumnType("uuid")
-                        .HasColumnName("id_save");
+                        .HasColumnType("uuid");
 
                     b.Property<string>("Name")
                         .IsRequired()
-                        .HasColumnType("VARCHAR(20)")
-                        .HasColumnName("Name");
+                        .HasColumnType("text");
 
                     b.HasKey("Id");
 
@@ -405,21 +352,19 @@ namespace ChimeraLab.Data.Migrations
                 {
                     b.Property<Guid>("Id")
                         .ValueGeneratedOnAdd()
-                        .HasColumnType("uuid")
-                        .HasColumnName("id");
+                        .HasColumnType("uuid");
 
-                    b.Property<Guid>("IdCreature")
-                        .HasColumnType("uuid")
-                        .HasColumnName("id_creature");
+                    b.Property<Guid>("CreatureId")
+                        .HasColumnType("uuid");
 
-                    b.Property<Guid>("IdSave")
-                        .HasColumnType("uuid")
-                        .HasColumnName("id_save");
+                    b.Property<Guid>("SaveId")
+                        .HasColumnType("uuid");
 
                     b.HasKey("Id");
 
-                    b.HasIndex("IdCreature", "IdSave")
-                        .IsUnique();
+                    b.HasIndex("CreatureId");
+
+                    b.HasIndex("SaveId");
 
                     b.ToTable("Saving_throws_creatures", (string)null);
                 });
@@ -428,18 +373,15 @@ namespace ChimeraLab.Data.Migrations
                 {
                     b.Property<Guid>("Id")
                         .ValueGeneratedOnAdd()
-                        .HasColumnType("uuid")
-                        .HasColumnName("id_skill");
+                        .HasColumnType("uuid");
 
                     b.Property<string>("Name")
                         .IsRequired()
-                        .HasColumnType("VARCHAR(30)")
-                        .HasColumnName("Name");
+                        .HasColumnType("text");
 
                     b.Property<string>("RelatedCharacteristic")
                         .IsRequired()
-                        .HasColumnType("VARCHAR(20)")
-                        .HasColumnName("Related_characteristic");
+                        .HasColumnType("text");
 
                     b.HasKey("Id");
 
@@ -450,25 +392,22 @@ namespace ChimeraLab.Data.Migrations
                 {
                     b.Property<Guid>("Id")
                         .ValueGeneratedOnAdd()
-                        .HasColumnType("uuid")
-                        .HasColumnName("id");
+                        .HasColumnType("uuid");
+
+                    b.Property<Guid>("CreatureId")
+                        .HasColumnType("uuid");
 
                     b.Property<bool>("DoubleProficiency")
-                        .HasColumnType("boolean")
-                        .HasColumnName("Double_proficiency");
+                        .HasColumnType("boolean");
 
-                    b.Property<Guid>("IdCreature")
-                        .HasColumnType("uuid")
-                        .HasColumnName("id_creature");
-
-                    b.Property<Guid>("IdSkill")
-                        .HasColumnType("uuid")
-                        .HasColumnName("id_skill");
+                    b.Property<Guid>("SkillId")
+                        .HasColumnType("uuid");
 
                     b.HasKey("Id");
 
-                    b.HasIndex("IdCreature", "IdSkill")
-                        .IsUnique();
+                    b.HasIndex("CreatureId");
+
+                    b.HasIndex("SkillId");
 
                     b.ToTable("Skills_Creatures", (string)null);
                 });
@@ -477,25 +416,22 @@ namespace ChimeraLab.Data.Migrations
                 {
                     b.Property<Guid>("Id")
                         .ValueGeneratedOnAdd()
-                        .HasColumnType("uuid")
-                        .HasColumnName("id");
+                        .HasColumnType("uuid");
 
-                    b.Property<Guid>("IdCreature")
-                        .HasColumnType("uuid")
-                        .HasColumnName("id_creature");
+                    b.Property<Guid>("CreatureId")
+                        .HasColumnType("uuid");
 
-                    b.Property<Guid>("IdSpeed")
-                        .HasColumnType("uuid")
-                        .HasColumnName("id_speed");
+                    b.Property<Guid>("SpeedId")
+                        .HasColumnType("uuid");
 
                     b.Property<int>("Value")
-                        .HasColumnType("integer")
-                        .HasColumnName("Value");
+                        .HasColumnType("integer");
 
                     b.HasKey("Id");
 
-                    b.HasIndex("IdCreature", "IdSpeed")
-                        .IsUnique();
+                    b.HasIndex("CreatureId");
+
+                    b.HasIndex("SpeedId");
 
                     b.ToTable("Speed_Creatures", (string)null);
                 });
@@ -504,13 +440,11 @@ namespace ChimeraLab.Data.Migrations
                 {
                     b.Property<Guid>("Id")
                         .ValueGeneratedOnAdd()
-                        .HasColumnType("uuid")
-                        .HasColumnName("id_speed");
+                        .HasColumnType("uuid");
 
                     b.Property<string>("TypeSpeed")
                         .IsRequired()
-                        .HasColumnType("VARCHAR(20)")
-                        .HasColumnName("Type_speed");
+                        .HasColumnType("text");
 
                     b.HasKey("Id");
 
@@ -521,27 +455,22 @@ namespace ChimeraLab.Data.Migrations
                 {
                     b.Property<Guid>("Id")
                         .ValueGeneratedOnAdd()
-                        .HasColumnType("uuid")
-                        .HasColumnName("id_user");
-
-                    b.Property<Guid>("IdRole")
-                        .HasColumnType("uuid")
-                        .HasColumnName("id_role");
+                        .HasColumnType("uuid");
 
                     b.Property<string>("Login")
                         .IsRequired()
-                        .HasColumnType("VARCHAR(100)")
-                        .HasColumnName("Login");
+                        .HasColumnType("text");
 
                     b.Property<string>("PasswordHash")
                         .IsRequired()
-                        .HasColumnType("VARCHAR(255)")
-                        .HasColumnName("Password_hash");
+                        .HasColumnType("text");
+
+                    b.Property<Guid>("RoleId")
+                        .HasColumnType("uuid");
 
                     b.HasKey("Id");
 
-                    b.HasIndex("Login")
-                        .IsUnique();
+                    b.HasIndex("RoleId");
 
                     b.ToTable("Users", (string)null);
                 });
@@ -550,21 +479,19 @@ namespace ChimeraLab.Data.Migrations
                 {
                     b.Property<Guid>("Id")
                         .ValueGeneratedOnAdd()
-                        .HasColumnType("uuid")
-                        .HasColumnName("id");
+                        .HasColumnType("uuid");
 
-                    b.Property<Guid>("IdAction")
-                        .HasColumnType("uuid")
-                        .HasColumnName("id_action");
+                    b.Property<Guid>("ActionId")
+                        .HasColumnType("uuid");
 
-                    b.Property<Guid>("IdCreature")
-                        .HasColumnType("uuid")
-                        .HasColumnName("id_creature");
+                    b.Property<Guid>("CreatureId")
+                        .HasColumnType("uuid");
 
                     b.HasKey("Id");
 
-                    b.HasIndex("IdCreature", "IdAction")
-                        .IsUnique();
+                    b.HasIndex("ActionId");
+
+                    b.HasIndex("CreatureId");
 
                     b.ToTable("Actions_Creatures", (string)null);
                 });
@@ -573,18 +500,15 @@ namespace ChimeraLab.Data.Migrations
                 {
                     b.Property<Guid>("Id")
                         .ValueGeneratedOnAdd()
-                        .HasColumnType("uuid")
-                        .HasColumnName("id_action");
+                        .HasColumnType("uuid");
 
                     b.Property<string>("Description")
                         .IsRequired()
-                        .HasColumnType("VARCHAR(255)")
-                        .HasColumnName("Description");
+                        .HasColumnType("text");
 
                     b.Property<string>("Name")
                         .IsRequired()
-                        .HasColumnType("VARCHAR(40)")
-                        .HasColumnName("Name");
+                        .HasColumnType("text");
 
                     b.HasKey("Id");
 
@@ -593,113 +517,206 @@ namespace ChimeraLab.Data.Migrations
 
             modelBuilder.Entity("ChimeraLab.Data.Entities.Attack", b =>
                 {
-                    b.HasOne("ChimeraLab.Data.Entities.Creature", null)
+                    b.HasOne("ChimeraLab.Data.Entities.Creature", "Creature")
                         .WithMany("Attacks")
-                        .HasForeignKey("IdCreature")
+                        .HasForeignKey("CreatureId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
+
+                    b.HasOne("ChimeraLab.Data.Entities.DamageType", "DamageType")
+                        .WithMany()
+                        .HasForeignKey("DamageTypeId");
+
+                    b.Navigation("Creature");
+
+                    b.Navigation("DamageType");
                 });
 
             modelBuilder.Entity("ChimeraLab.Data.Entities.Creature", b =>
                 {
-                    b.HasOne("ChimeraLab.Data.Entities.CreatureType", null)
+                    b.HasOne("ChimeraLab.Data.Entities.CreatureType", "Type")
                         .WithMany()
-                        .HasForeignKey("IdType")
+                        .HasForeignKey("TypeId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
+
+                    b.Navigation("Type");
                 });
 
             modelBuilder.Entity("ChimeraLab.Data.Entities.CreatureFeat", b =>
                 {
-                    b.HasOne("ChimeraLab.Data.Entities.Creature", null)
+                    b.HasOne("ChimeraLab.Data.Entities.Creature", "Creature")
                         .WithMany("CreatureFeats")
-                        .HasForeignKey("IdCreature")
+                        .HasForeignKey("CreatureId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
+
+                    b.HasOne("ChimeraLab.Data.Entities.Feat", "Feat")
+                        .WithMany()
+                        .HasForeignKey("FeatId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Creature");
+
+                    b.Navigation("Feat");
                 });
 
             modelBuilder.Entity("ChimeraLab.Data.Entities.GenerationTableCreature", b =>
                 {
-                    b.HasOne("ChimeraLab.Data.Entities.Creature", null)
+                    b.HasOne("ChimeraLab.Data.Entities.Creature", "Creature")
                         .WithMany("GenerationTableCreatures")
-                        .HasForeignKey("IdCreature")
+                        .HasForeignKey("CreatureId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
-                    b.HasOne("ChimeraLab.Data.Entities.GenerationTable", null)
+                    b.HasOne("ChimeraLab.Data.Entities.GenerationTable", "Table")
                         .WithMany("Entries")
-                        .HasForeignKey("IdTable")
+                        .HasForeignKey("TableId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
+
+                    b.Navigation("Creature");
+
+                    b.Navigation("Table");
                 });
 
             modelBuilder.Entity("ChimeraLab.Data.Entities.LanguageCreature", b =>
                 {
-                    b.HasOne("ChimeraLab.Data.Entities.Creature", null)
+                    b.HasOne("ChimeraLab.Data.Entities.Creature", "Creature")
                         .WithMany("LanguageCreatures")
-                        .HasForeignKey("IdCreature")
+                        .HasForeignKey("CreatureId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
+
+                    b.HasOne("ChimeraLab.Data.Entities.Language", "Language")
+                        .WithMany()
+                        .HasForeignKey("LanguageId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Creature");
+
+                    b.Navigation("Language");
                 });
 
             modelBuilder.Entity("ChimeraLab.Data.Entities.Saved", b =>
                 {
-                    b.HasOne("ChimeraLab.Data.Entities.Creature", null)
+                    b.HasOne("ChimeraLab.Data.Entities.Creature", "Base")
                         .WithMany()
-                        .HasForeignKey("IdBase")
+                        .HasForeignKey("BaseId")
                         .OnDelete(DeleteBehavior.Restrict);
 
-                    b.HasOne("ChimeraLab.Data.Entities.Creature", null)
+                    b.HasOne("ChimeraLab.Data.Entities.Creature", "Donor")
                         .WithMany()
-                        .HasForeignKey("IdDonor")
+                        .HasForeignKey("DonorId")
                         .OnDelete(DeleteBehavior.Restrict);
 
-                    b.HasOne("ChimeraLab.Data.Entities.Creature", null)
+                    b.HasOne("ChimeraLab.Data.Entities.Creature", "Hybrid")
                         .WithMany()
-                        .HasForeignKey("IdHybrid")
+                        .HasForeignKey("HybridId")
                         .OnDelete(DeleteBehavior.Restrict);
 
-                    b.HasOne("ChimeraLab.Data.Entities.User", null)
+                    b.HasOne("ChimeraLab.Data.Entities.User", "User")
                         .WithMany("SavedItems")
-                        .HasForeignKey("IdUser")
+                        .HasForeignKey("UserId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
+
+                    b.Navigation("Base");
+
+                    b.Navigation("Donor");
+
+                    b.Navigation("Hybrid");
+
+                    b.Navigation("User");
                 });
 
             modelBuilder.Entity("ChimeraLab.Data.Entities.SavingThrowCreature", b =>
                 {
-                    b.HasOne("ChimeraLab.Data.Entities.Creature", null)
+                    b.HasOne("ChimeraLab.Data.Entities.Creature", "Creature")
                         .WithMany("SavingThrowCreatures")
-                        .HasForeignKey("IdCreature")
+                        .HasForeignKey("CreatureId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
+
+                    b.HasOne("ChimeraLab.Data.Entities.SavingThrow", "Save")
+                        .WithMany()
+                        .HasForeignKey("SaveId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Creature");
+
+                    b.Navigation("Save");
                 });
 
             modelBuilder.Entity("ChimeraLab.Data.Entities.SkillCreature", b =>
                 {
-                    b.HasOne("ChimeraLab.Data.Entities.Creature", null)
+                    b.HasOne("ChimeraLab.Data.Entities.Creature", "Creature")
                         .WithMany("SkillCreatures")
-                        .HasForeignKey("IdCreature")
+                        .HasForeignKey("CreatureId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
+
+                    b.HasOne("ChimeraLab.Data.Entities.Skill", "Skill")
+                        .WithMany()
+                        .HasForeignKey("SkillId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Creature");
+
+                    b.Navigation("Skill");
                 });
 
             modelBuilder.Entity("ChimeraLab.Data.Entities.SpeedCreature", b =>
                 {
-                    b.HasOne("ChimeraLab.Data.Entities.Creature", null)
+                    b.HasOne("ChimeraLab.Data.Entities.Creature", "Creature")
                         .WithMany("SpeedCreatures")
-                        .HasForeignKey("IdCreature")
+                        .HasForeignKey("CreatureId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
+
+                    b.HasOne("ChimeraLab.Data.Entities.SpeedType", "Speed")
+                        .WithMany()
+                        .HasForeignKey("SpeedId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Creature");
+
+                    b.Navigation("Speed");
+                });
+
+            modelBuilder.Entity("ChimeraLab.Data.Entities.User", b =>
+                {
+                    b.HasOne("ChimeraLab.Data.Entities.Role", "Role")
+                        .WithMany()
+                        .HasForeignKey("RoleId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Role");
                 });
 
             modelBuilder.Entity("HimeraLab.Entities.ActionCreature", b =>
                 {
-                    b.HasOne("ChimeraLab.Data.Entities.Creature", null)
-                        .WithMany("ActionCreatures")
-                        .HasForeignKey("IdCreature")
+                    b.HasOne("HimeraLab.Entities.GameAction", "Action")
+                        .WithMany()
+                        .HasForeignKey("ActionId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
+
+                    b.HasOne("ChimeraLab.Data.Entities.Creature", "Creature")
+                        .WithMany("ActionCreatures")
+                        .HasForeignKey("CreatureId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Action");
+
+                    b.Navigation("Creature");
                 });
 
             modelBuilder.Entity("ChimeraLab.Data.Entities.Creature", b =>

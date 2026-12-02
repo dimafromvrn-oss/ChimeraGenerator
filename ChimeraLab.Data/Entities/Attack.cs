@@ -8,6 +8,6 @@ public class Attack : BaseEntity
     public string Characteristic { get; set; } = null!;
     public string Name { get; set; } = null!;
     
-    public Guid IdCreature { get; set; }
-    public Guid? IdDamage { get; set; }
+    public Creature Creature { get; set; }
+    public DamageType? DamageType { get; set; }
 }
